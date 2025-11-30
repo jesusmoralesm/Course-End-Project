@@ -1,0 +1,20 @@
+replicaCount: 2
+
+image:
+  wordpress: wordpress:latest
+  mysql: mysql:5.7
+
+mysql:
+  rootPassword: ^+cUg32JW_p1
+  user: jmorales_dba
+  password: TJ0B$px,Rk1F
+  database: wordpress
+
+nfs:
+  server: 172.31.21.12
+  path: /mySQLData
+
+service:
+  type: NodePort
+  wordpressPort: 80
+  mysqlPort: 3306

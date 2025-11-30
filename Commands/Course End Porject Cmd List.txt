@@ -1,0 +1,113 @@
+895  ll
+  896  clear
+  897  cd Course_End_Project/
+  898  ls
+  899  cd Dashboard/
+  900  ls
+  901  ll
+  902  chmod 755 *.sh
+  903  ll
+  904  ./01-deploy-dashboard.sh 
+  905  ./02-create-admin-token.sh 
+  906  kubectl get node
+  907  kubectl get namespaces
+  908  kubectl get node --help
+  909  clear
+  910  nano dashboard.yaml 
+  911  nano dashboard-admin-user.yaml 
+  912  kubectl get sa
+  913  kubectl get svc -n kubernetes-dashboard
+  914  sudo firewall-cmd --zone=public --add-port=31000/tcp --permanent
+  915  sudo firewall-cmd --reload
+  916  sudo firewall-cmd --zone=public --list-ports
+  917  firewall-cmd
+  918  apt install firewall-cmd
+  919  sudo systemctl enable firewalld
+  920  apt install firewalld
+  921  sudo systemctl enable firewalld
+  922  sudo firewall-cmd --state
+  923  kubectl get svc -n kubernetes-dashboard
+  924  sudo firewall-cmd --zone=public --add-port=31000/tcp --permanent
+  925  sudo firewall-cmd --reload
+  926  sudo firewall-cmd --zone=public --list-ports
+  927  sudo firewall-cmd --permanent --add-port=8443/tcp
+  928  sudo firewall-cmd --reload
+  929  ./01-deploy-dashboard.sh 
+  930  kubectl get svc -n kubernetes-dashboard
+  931  kubectl get secrets -n kubernetes-dashboard
+  936  kubectl get pods -n kubernetes-dashboard
+  937  kubectl apply -f dashboard.yaml
+  938  kubectl get pods -n kubernetes-dashboard
+  939  kubectl get svc -n kubernetes-dashboard
+  940  sudo firewall-cmd --permanent --add-port=32000/tcp
+  946  kubectl port-forward -n kubernetes-dashboard svc/kubernetes-dashboard 8443:443
+  953  kubectl get nodes
+  954  kubectl get pods -A
+  955  kubectl get svc -n kubernetes-dashboard
+  956  sudo netstat -tulnp | grep 32000
+  957  apt install netstat
+  958  netstat --version
+  959  apt install net-tools
+  960  sudo netstat -tulnp | grep 32000
+  961  kubectl get pods -n kube-system | grep kube-proxy
+  962  kubectl describe pod kube-proxy-5jp94 -n kube-system
+  963  kubectl logs  kube-proxy-5jp94 -n kube-system
+  964  kubectl logs  kube-proxy-8mld5 -n kube-system
+  965  kubectl logs  kube-proxy-kwdnq -n kube-system
+  966  sudo netstat -tulnp | grep 32000
+  967  kubectl delete pod -n kube-system -l k8s-app=kube-proxy
+  968  kubectl apply -f https://raw.githubusercontent.com/kubernetes/kubernetes/master/cluster/addons/kube-proxy/kube-proxy-ds.yaml
+  969  kubectl get pods -n kube-system | grep kube-proxy
+  970  iptables -L -t nat
+  971  iptables -L -t nat | grep "KUBE-NODEPORTS"
+  972  kubectl get configmap kube-proxy -n kube-system -o yaml
+  973  kubectl get svc kubernetes-dashboard -n kubernetes-dashboard
+  974  sudo firewall-cmd --permanent --add-port=32000/tcp
+  975  sudo firewall-cmd --reload
+  976  netstat -tulnp | grep 32000
+  977  kubectl delete -k https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+  978  kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+  979  kubectl delete -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+  980  kubectl delete namespace kubernetes-dashboard
+  981  kubectl get pods -A | grep dashboard
+  982  kubectl get svc -A | grep dashboard
+  983  kubectl delete clusterrolebinding dashboard-admin
+  984  kubectl delete serviceaccount dashboard-admin -n kubernetes-dashboard
+  985  kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+  986  kubectl apply -f dashboard.yaml
+  987  kubectl get svc -n kubernetes-dashboard
+  988  kubectl get ns
+  989  kubectl get pods -n kubernetes-dashboard
+  990  kubectl logs kubernetes-dashboard-56cf4b97c5-t47jn -n kubernetes-dashboard
+  991  kubectl get svc kubernetes -n default
+  992  kubectl get pods -n kube-system | grep cni
+  993  kubectl apply -f https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml
+  994  kubectl run test --image=busybox --rm -it -- /bin/sh
+  995  wget --spider https://10.96.0.1:443
+  996  kubectl get pods -n kube-system | grep cni
+  997  kubectl delete -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+  998  kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+  999  kubectl create serviceaccount dashboard-admin -n kubernetes-dashboard
+ 1000  kubectl create clusterrolebinding dashboard-admin --clusterrole=cluster-admin --serviceaccount=kubernetes-dashboard:dashboard-admin
+ 1001  kubectl get pods -n kube-system | grep cni
+ 1002  kubectl get pods -n kube-system
+ 1003  kubectl logs kubernetes-dashboard-56cf4b97c5-t47jn -n kubernetes-dashboard
+ 1004  kubectl get svc -n kubernetes-dashboard
+ 1005  kubectl apply -f dashboard.yaml
+ 1006  kubectl get svc -n kubernetes-dashboard
+ 1007  cd ..
+ 1008  cd wordpress-mysql-chart/
+ 1009  ll
+ 1010  helm install my-web-app .
+ 1011  kubectl get svc
+ 1012  firewall-cmd --permanent --add-port=32505/tcp
+ 1013  firewall-cmd --reload
+ 1014  helm update my-web-app .
+ 1015  helm list
+ 1016  cd Course_End_Project/wordpress-mysql-chart/
+ 1017  helm upgrade my-web-app .
+ 1018  history
+ 1019  history > commands.txt
+ 1020  history > /Course_End_Project/commands.txt
+ 1021  cd  Course_End_Project/
+ 1022  history > commands_used.txt
